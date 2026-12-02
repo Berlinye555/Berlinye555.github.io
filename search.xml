@@ -1860,4 +1860,14 @@ Review 不需要分两拨人 → spec + code 合并成一个就行
         <tag>成本优化</tag>
       </tags>
   </entry>
+  <entry>
+    <title>从 Java 后端到企业级 AI 应用：我的学习路线与实践计划</title>
+    <url>/2026/12/02/java-to-enterprise-ai-learning-roadmap/</url>
+    <content><![CDATA[记录一名 Java 后端开发者系统学习 LLM、RAG、Agent 与 Workflow，并探索企业级 AI 应用开发的起点。
+从 Java 后端经验出发，梳理 LLM、Embedding、向量检索、RAG、Agent、Workflow 的职责，以及它们如何与企业业务系统、数据库、消息队列、权限和监控协作。
+后续学习方向：Token、Chunk、向量数据库、RAG 检索优化、Tool Calling、MCP、Spring AI、LangChain4j。
+]]></content>
+    <categories><category>研究笔记</category></categories>
+    <tags><tag>AI</tag><tag>Agent</tag></tags>
+  </entry>
 </search>
