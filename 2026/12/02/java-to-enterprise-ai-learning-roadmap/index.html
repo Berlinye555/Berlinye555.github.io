@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
+<title>从 Java 后端到企业级 AI 应用：我的学习路线与实践计划 | Berlinye</title>
+<meta name="author" content="Berlinye">
+<meta name="description" content="记录一名 Java 后端开发者系统学习 LLM、RAG、Agent 与 Workflow，并探索企业级 AI 应用开发的起点。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从 Java 后端到企业级 AI 应用：我的学习路线与实践计划">
+<meta property="og:description" content="记录一名 Java 后端开发者系统学习 LLM、RAG、Agent 与 Workflow，并探索企业级 AI 应用开发的起点。">
+<meta property="og:url" content="https://berlinye555.github.io/2026/12/02/java-to-enterprise-ai-learning-roadmap/">
+<meta property="og:site_name" content="Berlinye">
+<meta property="article:published_time" content="2026-12-02T00:00:00.000Z">
+<meta property="article:author" content="Berlinye">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Java">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="Agent">
+<link rel="shortcut icon" href="/img/favicon.ico">
+<link rel="canonical" href="https://berlinye555.github.io/2026/12/02/java-to-enterprise-ai-learning-roadmap/">
+<link rel="stylesheet" href="/css/index.css?v=5.5.5">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
+<script>const GLOBAL_CONFIG={root:'/',localSearch:{"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":false},highlight:{"plugin":"highlight.js","highlightCopy":true,"highlightLang":true},copy:{success:'复制成功',error:'复制失败',noSupport:'浏览器不支持'},lightbox:'fancybox'};var GLOBAL_CONFIG_SITE={title:"从 Java 后端到企业级 AI 应用：我的学习路线与实践计划",isHighlightShrink:false,isToc:true,pageType:'post'};</script>
+</head>
+<body>
+<div class="bg-animation" id="web_bg" style="background-color:#0d0d0d;"></div>
+<div class="page" id="body-wrap">
+<header class="post-bg" id="page-header" style="background-color:#172033;">
+<nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Berlinye</span></a><a class="nav-page-title" href="/"><span class="site-name">从 Java 后端到企业级 AI 应用：我的学习路线与实践计划</span></a></span>
+<div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></nav>
+<div id="post-info"><h1 class="post-title">从 Java 后端到企业级 AI 应用：我的学习路线与实践计划</h1><div id="post-meta"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw"></i><span>发表于</span><time datetime="2026-12-02">2026-12-02</time></span><span class="post-meta-categories"><i class="fas fa-inbox fa-fw"></i><a href="/categories/研究笔记/">研究笔记</a></span></div></div>
+</header>
+<main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container">
+<p>最近开始系统学习 AI 应用开发。过去做 Java 后端，日常接触更多的是业务接口、数据库、缓存、消息队列和数据同步。刚开始了解大模型时，我也习惯用传统后端的思路理解它，甚至一度把它想成一个更聪明的检索系统。</p>
+<p>这段时间围绕大模型、企业知识库、RAG、Agent 和工作流做了一些学习和讨论，我逐渐意识到：<strong>企业级 AI 应用不是简单接入一个模型 API，而是把模型能力与企业已有的数据、业务系统和流程结合起来。</strong></p>
+<h2 id="先把几个核心概念分清楚">一、先把几个核心概念分清楚</h2>
+<p><strong>LLM（大语言模型）</strong>负责理解上下文、推理和生成内容。它能回答通用问题，但不天然掌握某家企业最新、私有的业务资料。</p>
+<p><strong>Embedding</strong>把文本等内容转换成向量表示，让系统可以从语义层面比较内容之间的相似程度。</p>
+<p><strong>向量检索</strong>根据向量相似度，从知识库中召回与问题相关的文本片段。它解决的是“去哪里找相关资料”。</p>
+<p><strong>RAG（检索增强生成）</strong>把外部资料检索与大模型生成结合起来：先检索，再把相关资料交给模型，让模型参考资料回答问题。</p>
+<p><strong>Agent</strong>更进一步：它可以围绕目标判断下一步做什么，并通过工具调用访问外部系统或执行任务。</p>
+<p><strong>Workflow</strong>则强调把多个步骤组织成可管理、可追踪的流程。预先定义的流程编排和 Agent 的动态决策可以结合，但并不是同一个概念。</p>
+<h2 id="为什么企业需要rag">二、为什么企业需要 RAG？</h2>
+<p>以企业内部制度问答为例。模型可能知道通用的报销规则，却不知道某家公司最新的差旅标准。如果只依赖模型自身的训练知识，回答就可能不准确。</p>
+<p>RAG 的基本流程是：文档解析与切分（Chunk）→ Embedding 向量化 → 存储 → 用户提问 → 检索相关片段 → 将问题和资料一起交给 LLM → 生成回答。</p>
+<p>这里需要记住一个分工：<strong>检索负责找资料，模型负责结合资料理解和生成答案。</strong> RAG 也不能保证答案绝对正确，资料质量、切分方式、检索效果、权限控制和引用校验都很重要。</p>
+<h2 id="企业架构">三、企业级 AI 应用如何融入原有系统？</h2>
+<p>我更关注的是如何在现有企业系统上增加 AI 能力，而不是推倒重来。以 Java 技术栈为例，可以先从职责上理解整体架构：</p>
+<ul>
+<li><strong>业务服务：</strong>Spring Boot / Spring Cloud，负责接口、业务规则和现有系统集成。</li>
+<li><strong>数据存储：</strong>MySQL、PostgreSQL 存储业务数据，Redis 用于缓存和状态管理。</li>
+<li><strong>消息通信：</strong>Kafka、RabbitMQ 用于异步任务和服务解耦。</li>
+<li><strong>检索能力：</strong>Elasticsearch 适合全文检索，Milvus、pgvector 等可用于向量检索。</li>
+<li><strong>AI 应用：</strong>Spring AI、LangChain4j 等帮助 Java 应用接入模型、构建 RAG 和工具调用。</li>
+<li><strong>工具与流程：</strong>Tool Calling、MCP、Agent，以及 Camunda、Flowable、n8n 等工具或流程编排方案。</li>
+<li><strong>安全与运维：</strong>身份认证、数据权限、操作审计、日志追踪和监控。</li>
+</ul>
+<p>这些技术并不是必须全部使用。比如 Camunda、Flowable 更偏企业业务流程管理，n8n 更偏应用集成与自动化编排。实际选型应由业务需求、系统规模和团队能力决定。</p>
+<h2 id="从一个业务例子理解协作">四、从一个业务例子理解它们如何协作</h2>
+<p>假设员工向内部智能助手提出问题：“帮我查询客户 A 最近一个月的订单，并总结有没有异常。”</p>
+<ol>
+<li>Java 后端接收请求，完成身份认证和权限校验。</li>
+<li>AI 应用理解用户意图，判断需要查询订单。</li>
+<li>Agent 通过受控的工具调用订单查询接口。</li>
+<li>业务服务访问数据库，返回当前用户有权查看的数据。</li>
+<li>如果需要参考业务规则，再通过 RAG 检索相关制度或说明。</li>
+<li>LLM 结合真实数据和检索资料生成总结，系统记录操作日志并返回结果。</li>
+</ol>
+<p>模型负责理解、分析和组织信息，真正的数据访问和业务操作仍应由后端系统控制。涉及修改订单、审批、付款等操作时，更不能绕过原有权限和业务校验。</p>
+<h2 id="接下来">五、接下来怎么学？</h2>
+<p>目前我还处于基础认知和实践探索阶段，接下来准备按下面的顺序逐步深入：</p>
+<ol>
+<li>Token、上下文窗口和大模型生成机制。</li>
+<li>Embedding、Chunk 与向量数据库。</li>
+<li>RAG 的完整实现：文档解析、检索、混合检索、Rerank 和引用溯源。</li>
+<li>Tool Calling、MCP、Agent 与 Workflow。</li>
+<li>使用 Spring AI 或 LangChain4j 构建 Java AI 应用。</li>
+<li>结合真实需求确定项目场景，完成一个可运行、可演示的实践项目。</li>
+</ol>
+<p>我希望把过去积累的数据库、接口设计、业务流程、权限控制和系统集成经验，与 AI 应用开发结合起来，而不只是停留在调用模型 API 的层面。</p>
+<hr>
+<p><em>这是一篇阶段性的学习记录，记录目前的理解和后续计划，不代表已经具备上述所有技术的生产实践经验。后续会结合代码和项目持续验证、修正。</em></p>
+</article>
+<div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info">Berlinye</span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="https://berlinye555.github.io/2026/12/02/java-to-enterprise-ai-learning-roadmap/">https://berlinye555.github.io/2026/12/02/java-to-enterprise-ai-learning-roadmap/</a></span></div></div>
+<div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI/">AI</a><a class="post-meta__tags" href="/tags/Agent/">Agent</a></div></div>
+</div></main>
+<footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Berlinye</span></div></div></footer>
+</div>
+<script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script>
+</body></html>
